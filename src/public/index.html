@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>Event portal</strong>
+    <nav id="nav" hidden>
+      <button data-view="events">Events</button>
+      <button data-view="categories" id="catTab">Categories</button>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+  <main>
+    <p id="msg" role="status"></p>
+    <form id="login">
+      <h1>Log in</h1>
+      <label>Username <input name="username" required maxlength="50"></label>
+      <label>Password <input name="password" type="password" required></label>
+      <button>Log in</button>
+    </form>
+    <section id="events" hidden>
+      <form id="eventForm">
+        <h2>Add event</h2>
+        <label>Title <input name="title" required maxlength="150"></label>
+        <label>Description <textarea name="description" required maxlength="2000"></textarea></label>
+        <label>Category <select name="categoryId" required></select></label>
+        <label>Publish date and time (your time zone) <input name="publishAt" type="datetime-local" required></label>
+        <label>Photos <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+        <button>Add event</button>
+      </form>
+      <p id="zone"></p>
+      <label id="filterBox">Show
+        <select id="filter">
+          <option value="all">All</option><option value="published">Published</option>
+          <option value="unpublished">Not published</option><option value="deleted">Temporarily deleted</option>
+        </select>
+      </label>
+      <div id="list"></div>
+    </section>
+    <section id="categories" hidden>
+      <form id="catForm">
+        <h2>Add category</h2>
+        <label>Name <input name="name" required maxlength="60"></label>
+        <label>Inside <select name="parentId"></select></label>
+        <button>Add category</button>
+      </form>
+      <div id="tree"></div>
+    </section>
+  </main>
+  <dialog id="confirm">
+    <form method="dialog">
+      <p id="question"></p>
+      <button value="no">Cancel</button> <button value="yes" class="danger">Delete</button>
+    </form>
+  </dialog>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
